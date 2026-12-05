@@ -482,6 +482,8 @@ est_bike_outcomes <- function(data, starting_inv) {
               num_dis = sum(cust_disatis),
               prop_dis = sum(cust_disatis)/ n(),
               perc_dis = (sum(cust_disatis)/ n())*100) %>%
+    # drop the first col (start_or_end) for cleaner df
+    select(-1) %>%
     # ungroup output to avoid errors
     ungroup()
   
@@ -499,6 +501,8 @@ est_bike_outcomes <- function(data, starting_inv) {
               num_dis = sum(cust_disatis),
               prop_dis = sum(cust_disatis)/ n(),
               perc_dis = (sum(cust_disatis)/ n())*100) %>%
+    # drop the second col (start_or_end) for cleaner df
+    select(-2) %>%
     # ungroup output to avoid errors
     ungroup()
   
